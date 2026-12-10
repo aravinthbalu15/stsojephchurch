@@ -19,7 +19,7 @@
     "bootstrap": "^5.3.5",
     "date-fns": "^4.1.0",
     "framer-motion": "^12.5.0",
-    "i18next": "^25.6.3",
+    "i18next": "^27.2.11",
     "lucide-react": "^0.479.0",
     "pdfjs-dist": "^3.11.174",
     "react": "^19.0.0",

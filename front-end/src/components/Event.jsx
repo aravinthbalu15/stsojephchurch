@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -43,16 +44,17 @@ const UpcomingEvents = () => {
     responsive: [
       {
         breakpoint: 768,
-        settings: { slidesToShow: 1, arrows: false },
+        settings: {
+          slidesToShow: 1,
+          arrows: false,
+        },
       },
     ],
   });
 
-  // Validate image
   const hasValidImage = (img) =>
     img && typeof img === "string" && img.trim() !== "";
 
-  // Filter events with valid images
   const currentEvents = events.filter(
     (e) => e.category === "current" && hasValidImage(e.image)
   );
@@ -62,106 +64,112 @@ const UpcomingEvents = () => {
   );
 
   const getDescription = (ev) =>
-    i18n.language === "ta" ? ev.description_ta : ev.description_en;
+    i18n.language === "ta"
+      ? ev.description_ta
+      : ev.description_en;
 
   const getOptimizedImage = (url) => {
     if (!url || !url.includes("cloudinary")) return url;
-    return url.replace("/upload/", "/upload/f_auto,q_auto,w_600/");
+    return url.replace("/upload/", "/upload/f_auto,q_auto,w_800/");
   };
 
-  // Layout Logic
   const showCurrent = !loading && currentEvents.length > 0;
   const showUpcoming = !loading && upcomingEvents.length > 0;
-  const isSingleSection = showCurrent ^ showUpcoming;
+
+  const isSingleSection = showCurrent !== showUpcoming;
+
+  // Reusable event section
+  const renderEventSection = (title, eventList, label) => (
+    <div className="col-lg-6 col-md-10 col-12 mb-4">
+      <div className="card border-0 shadow-sm rounded-4 h-100 event-bootstrap-card">
+
+        {/* Heading */}
+        <div className="card-body px-3 px-md-4 pt-4 pb-2">
+
+          <h3 className="text-center fw-bold text-dark mb-3">
+            {title}
+          </h3>
+
+          <div className="mx-auto bg-primary rounded-pill event-heading-line"></div>
+
+        </div>
+
+        {/* Carousel */}
+        <div className="card-body px-3 px-md-4 pt-2 pb-4">
+
+          <Slider {...getSliderSettings(eventList.length)}>
+            {eventList.map((ev) => (
+              <div key={ev._id}>
+                <div className="event-slide-content">
+
+                  <img
+                    src={getOptimizedImage(ev.image)}
+                    alt={getDescription(ev) || "College event"}
+                    className="img-fluid w-100 rounded-3 event-bootstrap-image"
+                    loading="lazy"
+                  />
+
+                  <div className="bg-primary bg-opacity-10 rounded-3 p-3 mt-3 text-center">
+                    <span className="badge bg-primary mb-2">
+                      {label}
+                    </span>
+
+                    <h5 className="fw-semibold text-dark mb-0">
+                      {getDescription(ev)}
+                    </h5>
+                  </div>
+
+                </div>
+              </div>
+            ))}
+          </Slider>
+
+        </div>
+      </div>
+    </div>
+  );
 
   return (
-    <div className="upcoming-events container py-4">
-      <div
-        className={`row ${
-          isSingleSection
-            ? "single-event-center"
-            : "justify-content-between"
-        }`}
-      >
-        {/* CURRENT EVENTS */}
-        {showCurrent && (
-          <div
-            className={`${
-              isSingleSection
-                ? "col-lg-6 col-md-8 col-sm-12"
-                : "col-lg-5 col-md-6 col-sm-12"
-            } mb-4`}
-          >
-            <div className="event-box p-3 shadow-sm">
-              <h3 className="text-center event-titles">
-                {t("current_events")}
-              </h3>
+    <section className="container py-5">
 
-              <Slider {...getSliderSettings(currentEvents.length)}>
-                {currentEvents.map((ev) => (
-                  <div key={ev._id} className="event-card">
-                    <img
-                      src={getOptimizedImage(ev.image)}
-                      alt="event"
-                      className="event-image"
-                      loading="lazy"
-                    />
-                    <p className="event-caption">
-                      {getDescription(ev)}
-                    </p>
-                  </div>
-                ))}
-              </Slider>
-            </div>
-          </div>
-        )}
+      <div className={`row justify-content-center ${
+        isSingleSection ? "" : "g-4"
+      }`}>
+
+        {/* CURRENT EVENTS */}
+        {showCurrent &&
+          renderEventSection(
+            t("current_events"),
+            currentEvents,
+           
+          )
+        }
 
         {/* UPCOMING EVENTS */}
-        {showUpcoming && (
-          <div
-            className={`${
-              isSingleSection
-                ? "col-lg-6 col-md-8 col-sm-12"
-                : "col-lg-5 col-md-6 col-sm-12"
-            } mb-4`}
-          >
-            <div className="event-box p-3 shadow-sm">
-              <h3 className="text-center event-titles">
-                {t("upcoming_events")}
-              </h3>
+        {showUpcoming &&
+          renderEventSection(
+            t("upcoming_events"),
+            upcomingEvents,
+           
+          )
+        }
 
-              <Slider {...getSliderSettings(upcomingEvents.length)}>
-                {upcomingEvents.map((ev) => (
-                  <div key={ev._id} className="event-card">
-                    <img
-                      src={getOptimizedImage(ev.image)}
-                      alt="event"
-                      className="event-image"
-                      loading="lazy"
-                    />
-                    <p className="event-caption">
-                      {getDescription(ev)}
-                    </p>
-                  </div>
-                ))}
-              </Slider>
-            </div>
-          </div>
-        )}
-
-        {/* Skeleton Loader */}
+        {/* LOADING */}
         {loading && (
           <>
-            <div className="col-lg-5 col-md-6 col-sm-12 mb-4">
+            <div className="col-lg-6 col-md-10 col-12 mb-4">
               <PresidentSkeleton />
             </div>
-            <div className="col-lg-5 col-md-6 col-sm-12 mb-4">
+
+            <div className="col-lg-6 col-md-10 col-12 mb-4">
               <PresidentSkeleton />
             </div>
           </>
         )}
+
       </div>
-    </div>
+
+    </section>
   );
 };
 

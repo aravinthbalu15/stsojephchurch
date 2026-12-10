@@ -1,151 +1,243 @@
-/* ===================================
-   Container Styling
-=================================== */
-.upcoming-events {
-  padding: 40px 20px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
 
 /* ===================================
-   Center Layout When Single Section
+   EVENTS CONTAINER
 =================================== */
+
+.upcoming-events {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 45px 20px;
+}
+
 .single-event-center {
   justify-content: center !important;
 }
 
 /* ===================================
-   Event Box Styling
+   EVENT BOX / BOOTSTRAP CARD
 =================================== */
-.event-box {
+
+.event-box,
+.event-bootstrap-card {
   background: #ffffff;
-  border-radius: 12px;
+  border: 1px solid #edf0f5;
+  border-radius: 16px;
   min-height: 400px;
-  display: flex;
-  flex-direction: column;
-  padding: 20px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  transition: all 0.3s ease;
 }
 
-.event-box:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+.event-box:hover,
+.event-bootstrap-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08) !important;
 }
 
 /* ===================================
-   Title Styling
+   EVENT TITLE
 =================================== */
+
 .event-titles {
-  color: #2c3e50;
+  color: #24364b;
+  font-size: 26px;
   font-weight: 700;
-  margin-bottom: 25px;
-  padding-bottom: 10px;
-  border-bottom: 3px solid #3498db;
-  display: inline-block;
+  text-align: center;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #0d6efd;
+}
+
+.event-heading-line {
+  width: 65px;
+  height: 4px;
+  margin: 0 auto;
+  background: #0d6efd;
+  border-radius: 10px;
 }
 
 /* ===================================
-   Event Card Styling (NO FIXED HEIGHT)
+   EVENT CARD
 =================================== */
+
 .event-card {
   position: relative;
   cursor: pointer;
-  padding: 10px;
+  padding: 8px;
   display: flex !important;
   flex-direction: column;
   align-items: center;
 }
 
+.event-slide-content {
+  padding: 5px;
+}
+
 /* ===================================
-   Image Styling
+   EVENT IMAGE
 =================================== */
-.event-image {
+
+.event-image,
+.event-bootstrap-image {
+  display: block;
   width: 100%;
-  height: 250px;
+  height: 280px;
   object-fit: cover;
   border-radius: 12px;
-  margin-bottom: 15px;
-  transition: transform 0.3s ease;
+  transition: transform 0.4s ease;
 }
 
-.event-card:hover .event-image {
-  transform: scale(1.03);
+.event-card:hover .event-image,
+.event-slide-content:hover .event-bootstrap-image {
+  transform: scale(1.02);
 }
 
 /* ===================================
-   Caption Styling (Fully Visible)
+   EVENT CAPTION
 =================================== */
+
 .event-caption {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #34495e;
-  text-align: center;
-  padding: 12px 16px;
-  background: rgba(52, 152, 219, 0.1);
-  border-radius: 10px;
-  margin-top: 10px;
   width: 100%;
-  white-space: normal;
-  word-wrap: break-word;
+  background: rgba(13, 110, 253, 0.08);
+  color: #26364b;
+  font-size: 17px;
+  font-weight: 600;
   line-height: 1.5;
+  text-align: center;
+  padding: 15px;
+  margin-top: 12px;
+  border-radius: 10px;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.event-info {
+  padding: 18px;
+  text-align: center;
 }
 
 /* ===================================
-   Slick Slider Overrides
+   SLICK CAROUSEL
 =================================== */
-.slick-dots li button:before {
-  color: #bdc3c7;
-  font-size: 12px;
+
+.event-box .slick-list,
+.event-bootstrap-card .slick-list {
+  padding-bottom: 10px;
 }
 
-.slick-dots li.slick-active button:before {
-  color: #3498db;
+.event-box .slick-dots,
+.event-bootstrap-card .slick-dots {
+  bottom: -25px;
 }
 
-.slick-prev:before,
-.slick-next:before {
-  color: #3498db;
-  font-size: 30px;
+.event-box .slick-dots li button:before,
+.event-bootstrap-card .slick-dots li button:before {
+  color: #aab7c4;
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+.event-box .slick-dots li.slick-active button:before,
+.event-bootstrap-card .slick-dots li.slick-active button:before {
+  color: #0d6efd;
+  opacity: 1;
 }
 
 /* ===================================
-   Responsive Design
+   SLICK NAVIGATION ARROWS
 =================================== */
+
+.event-box .slick-prev,
+.event-box .slick-next,
+.event-bootstrap-card .slick-prev,
+.event-bootstrap-card .slick-next {
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+}
+
+.event-box .slick-prev {
+  left: 10px;
+}
+
+.event-box .slick-next {
+  right: 10px;
+}
+
+.event-bootstrap-card .slick-prev {
+  left: 10px;
+}
+
+.event-bootstrap-card .slick-next {
+  right: 10px;
+}
+
+.event-box .slick-prev:before,
+.event-box .slick-next:before,
+.event-bootstrap-card .slick-prev:before,
+.event-bootstrap-card .slick-next:before {
+  color: #0d6efd;
+  font-size: 26px;
+  opacity: 1;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+=================================== */
+
 @media (max-width: 992px) {
-  .event-box {
-    margin-bottom: 30px;
+  .upcoming-events {
+    padding: 35px 15px;
   }
 
-  .event-image {
-    height: 200px;
+  .event-image,
+  .event-bootstrap-image {
+    height: 230px;
   }
 }
 
 @media (max-width: 768px) {
   .upcoming-events {
-    padding: 20px 10px;
+    padding: 25px 10px;
+  }
+
+  .event-box,
+  .event-bootstrap-card {
+    min-height: auto;
+    margin-bottom: 20px;
   }
 
   .event-titles {
-    font-size: 1.25rem;
+    font-size: 22px;
+  }
+
+  .event-image,
+  .event-bootstrap-image {
+    height: 210px;
   }
 
   .event-caption {
-    font-size: 1rem;
+    font-size: 15px;
   }
 
-  .slick-prev:before,
-  .slick-next:before {
-    font-size: 24px;
+  .event-bootstrap-card .slick-prev,
+  .event-bootstrap-card .slick-next {
+    display: none !important;
   }
 }
 
 @media (max-width: 576px) {
-  .event-image {
-    height: 180px;
+  .event-image,
+  .event-bootstrap-image {
+    height: 190px;
   }
 
-  .slick-dots {
-    bottom: -25px;
+  .event-caption {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .event-bootstrap-card .card-body {
+    padding-left: 14px;
+    padding-right: 14px;
   }
 }
