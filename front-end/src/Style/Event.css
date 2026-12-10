@@ -83,7 +83,8 @@
   height: 280px;
   object-fit: cover;
   border-radius: 12px;
-  transition: transform 0.4s ease;
+  transition: transform 0.3s ease;
+  cursor: zoom-in;
 }
 
 .event-card:hover .event-image,
@@ -181,6 +182,66 @@
 }
 
 /* ===================================
+   IMAGE PREVIEW MODAL
+=================================== */
+
+.event-image-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1060;
+  background: rgba(0, 0, 0, 0.93);
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.event-image-modal .modal-dialog {
+  max-width: 1100px;
+  width: 95%;
+  margin: auto;
+}
+
+.event-image-modal .modal-content {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.event-image-modal .modal-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+}
+
+/* Full-size image */
+
+.event-full-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* Close button */
+
+.event-image-modal .btn-close {
+  opacity: 1;
+  filter: invert(1);
+  padding: 12px;
+  font-size: 18px;
+  box-shadow: none;
+}
+
+.event-image-modal .btn-close:focus {
+  box-shadow: none;
+}
+
+/* ===================================
    RESPONSIVE DESIGN
 =================================== */
 
@@ -192,6 +253,10 @@
   .event-image,
   .event-bootstrap-image {
     height: 230px;
+  }
+
+  .event-image-modal .modal-dialog {
+    width: 96%;
   }
 }
 
@@ -223,6 +288,14 @@
   .event-bootstrap-card .slick-next {
     display: none !important;
   }
+
+  .event-full-preview {
+    max-height: 75vh;
+  }
+
+  .event-image-modal .modal-dialog {
+    width: 96%;
+  }
 }
 
 @media (max-width: 576px) {
@@ -239,5 +312,9 @@
   .event-bootstrap-card .card-body {
     padding-left: 14px;
     padding-right: 14px;
+  }
+
+  .event-full-preview {
+    max-height: 70vh;
   }
 }
