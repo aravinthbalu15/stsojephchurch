@@ -236,7 +236,7 @@ const UpcomingEvents = () => {
 
         {showCurrent &&
           renderEventSection(
-            t("current_event"),
+            t("current_events"),
             currentEvents,
             
           )
